@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scammer Bingo - 96.9 The Reacharound</title>
+<meta name="description" content="Play Scammer Bingo live with GordoBaits. Mark the square every time the scammer says it. Five in a row wins a Norma shoutout.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0716;--panel:#1a0f2b;--pink:#ff2d95;--cyan:#33e6ff;--amber:#ffb627;--text:#f3ecff;--dim:#a593c4;--line:#3a2858;--hit:#ff2d95}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(circle at 50% -10%,#3a0f3a 0,#0d0716 60%) fixed;color:var(--text);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+button,input{font:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.wrap{max-width:640px;margin:0 auto;padding:18px 12px 60px}
+</style></head><body>
+<style>
+header{text-align:center;padding:6px 0 10px}
+.logo{font-family:Bungee,sans-serif;font-size:44px;line-height:1;color:var(--pink);text-shadow:0 0 22px rgba(255,45,149,.7);margin:0}
+.logo small{display:block;font-size:18px;color:var(--cyan);text-shadow:0 0 12px rgba(51,230,255,.6);margin-top:6px}
+.who{color:var(--dim);margin:8px 0 0;font-size:15px}.who b{color:var(--text)}
+</style>
+<header><h1 class="logo">SCAMMER BINGO<small>96.9 The Reacharound</small></h1><p class="who" id="who"></p></header>
+
+<style>
+#join{background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:16px;margin:10px 0;display:none}
+#join label{font-weight:800;display:block;margin-bottom:8px}
+#join .row{display:flex;gap:8px}#join input{flex:1;background:#0d0716;color:var(--text);border:2px solid var(--line);border-radius:10px;padding:10px 12px;font-size:16px;min-height:46px}
+.btn{background:var(--pink);color:#fff;border:0;border-radius:10px;padding:0 18px;min-height:46px;font-weight:800;cursor:pointer}
+.btn.ghost{background:transparent;border:2px solid var(--line);color:var(--dim)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+</style>
+<form id="join"><label for="name">Your Twitch name</label><div class="row"><input id="name" autocomplete="off" placeholder="e.g. cornpop93" required><button class="btn">Get my card</button></div></form>
+
+<style>
+.letters,.card{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.letters div{font-family:Bungee,sans-serif;text-align:center;font-size:30px;color:var(--amber);text-shadow:0 0 12px rgba(255,182,39,.5)}
+.card{background:var(--line);padding:6px;border-radius:16px;box-shadow:0 0 30px rgba(255,45,149,.25)}
+.sq{aspect-ratio:1;background:var(--panel);border:0;border-radius:10px;color:var(--text);font-size:clamp(9.5px,2.7vw,14px);font-weight:600;line-height:1.12;padding:3px;hyphens:auto;-webkit-hyphens:auto;cursor:pointer;display:flex;align-items:center;justify-content:center;text-align:center;overflow-wrap:break-word;position:relative;transition:transform .12s}
+.sq:active{transform:scale(.95)}
+.sq[aria-pressed=true]{background:var(--hit);color:#fff;box-shadow:inset 0 0 0 3px #ffd1e8}
+.sq[aria-pressed=true]::after{content:"";position:absolute;inset:6%;border:3px solid rgba(255,255,255,.4);border-radius:50%}
+.sq.free{background:var(--amber);color:#2a1300;font-family:Bungee,sans-serif;font-size:clamp(11px,3.2vw,15px)}
+.sq.win{animation:pulse .8s ease-in-out infinite alternate}
+@keyframes pulse{to{box-shadow:0 0 18px 4px var(--cyan),inset 0 0 0 3px #fff}}
+.tools{display:flex;gap:8px;justify-content:center;margin-top:12px;flex-wrap:wrap}
+</style>
+<section id="game" hidden>
+<div class="letters"><div>B</div><div>I</div><div>N</div><div>G</div><div>O</div></div>
+<div class="card" id="card"></div>
+<div class="tools"><button class="btn ghost" id="clear">Clear my marks</button><button class="btn ghost" id="switch">Not you?</button></div>
+</section>
+
+<style>
+#won{display:none;margin:16px 0;background:linear-gradient(135deg,#ff2d95,#ffb627);color:#1b0010;border-radius:16px;padding:16px;text-align:center}
+#won h2{font-family:Bungee,sans-serif;font-size:36px;margin:0;line-height:1}
+#won p{margin:8px 0;font-weight:600}
+#won code{display:inline-block;background:#1b0010;color:#fff;border-radius:10px;padding:8px 14px;font:800 20px Inter,sans-serif;margin:4px 0}
+.rules{background:var(--panel);border-radius:16px;padding:14px 16px;margin-top:18px;color:var(--dim);font-size:15px}
+.rules b{color:var(--text)}
+.rules ol{margin:6px 0 0;padding-left:20px}
+footer{text-align:center;color:var(--dim);font-size:13px;margin-top:20px}footer a{color:var(--cyan)}
+</style>
+<div id="won"><h2>BINGO!</h2><p>Oh honey, you did it! Type this in Twitch chat to claim your Norma shoutout:</p><code id="claim">!bingo</code><p style="font-size:14px">Gordo or a mod may ask to see your card, so keep it open.</p></div>
+
+<div class="rules"><b>How to play</b><ol>
+<li>Type <b>!card</b> in Twitch chat for your link, or enter your name above.</li><li>Listen to the scam call live on stream.</li>
+<li>Every time the scammer says or does something on your card, tap it.</li>
+<li>Get <b>5 in a row</b> (across, down or corner to corner). The middle square is free.</li>
+<li>Type <b>!bingo</b> in chat and Norma gives you a shoutout.</li></ol>
+<p style="margin:8px 0 0">New card every stream day. Play fair, honey. Norma's watching.</p></div>
+<footer><a href="https://www.twitch.tv/gordobaits">twitch.tv/gordobaits</a> · <a href="../969/">96.9 song menu</a></footer>
+</div>
+
+<script>
+{
+const SQUARES=["Publishers Clearing House","\"You've won!\"","Mercedes-Benz","$2.5 million","Small processing fee","Green Dot card","Gift card","\"Are you there?\"","\"Hello? Hello?\"","\"Don't tell anyone\"","\"Go to Walmart\"","Western Union","Bitcoin","Apple gift card","\"God bless you\"","\"My dear\"","Says he's a manager","Fake agent badge number","IRS or the government","Social Security","Says your account was hacked","Wants remote access","Transfers to a \"supervisor\"","Says he's in New York","Asks Norma's age","Insurance fee","\"The truck is outside\"","Prize van / armored truck","Mentions a lawyer","\"Don't hang up!\"","Gives a fake name","Wants a photo of the card","\"Read me the numbers\"","Asks for the PIN","Rooster or kids in background","Hangs up","Calls right back","Gets mad and curses","\"Ma'am\" 3+ times","Asks for a bank account","Says it's 100% legit","Mentions Jamaica","\"Stay on the line\"","\"Congratulations!\""];
+const $=i=>document.getElementById(i);
+const today=new Date();const day=today.getFullYear()+'-'+String(today.getMonth()+1).padStart(2,'0')+'-'+String(today.getDate()).padStart(2,'0');
+function hash(s){let h=2166136261>>>0;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)>>>0}return h}
+function rng(seed){return()=>{seed=(seed+0x6D2B79F5)>>>0;let t=seed;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}}
+const clean=n=>String(n||'').trim().replace(/^@/,'').slice(0,25);
+let name=clean(new URLSearchParams(location.search).get('u'));
+try{if(!name)name=clean(localStorage.getItem('bingoName'))}catch(e){}
+let marks=new Set(),squares=[];
+const key=()=>'bingo:'+day+':'+name.toLowerCase();
+function build(){
+ const r=rng(hash(name.toLowerCase()+'|'+day));const pool=[...SQUARES];
+ for(let i=pool.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
+ squares=pool.slice(0,24);squares.splice(12,0,'FREE<br>Norma says "Honey"');
+ try{marks=new Set(JSON.parse(localStorage.getItem(key())||'[]'))}catch(e){marks=new Set()}
+ marks.add(12);
+ $('card').innerHTML=squares.map((t,i)=>`<button class="sq${i===12?' free':''}" data-i="${i}" aria-pressed="${marks.has(i)}">${i===12?t:t.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}</button>`).join('');
+ const sh=document.createElement('span');sh.textContent=name;
+ $('who').innerHTML='Card for <b></b> · '+today.toLocaleDateString(undefined,{weekday:'long',month:'short',day:'numeric'});$('who').querySelector('b').textContent=name;
+ $('join').style.display='none';$('game').hidden=false;check();
+}
+const LINES=[];for(let i=0;i<5;i++){LINES.push([0,1,2,3,4].map(j=>i*5+j));LINES.push([0,1,2,3,4].map(j=>j*5+i))}LINES.push([0,6,12,18,24],[4,8,12,16,20]);
+function check(){document.querySelectorAll('.sq').forEach(b=>b.classList.remove('win'));const wins=LINES.filter(l=>l.every(i=>marks.has(i)));
+ wins.flat().forEach(i=>document.querySelector(`[data-i="${i}"]`).classList.add('win'));
+ $('won').style.display=wins.length?'block':'none';if(wins.length)$('won').scrollIntoView({behavior:'smooth',block:'nearest'});}
+$('card').addEventListener('click',e=>{const b=e.target.closest('.sq');if(!b)return;const i=+b.dataset.i;if(i===12)return;
+ if(marks.has(i))marks.delete(i);else marks.add(i);b.setAttribute('aria-pressed',marks.has(i));
+ try{localStorage.setItem(key(),JSON.stringify([...marks]))}catch(e){}check();});
+$('clear').addEventListener('click',()=>{marks=new Set([12]);try{localStorage.removeItem(key())}catch(e){}document.querySelectorAll('.sq').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i==='12'));check();});
+$('switch').addEventListener('click',()=>{try{localStorage.removeItem('bingoName')}catch(e){}name='';history.replaceState(null,'',location.pathname);$('game').hidden=true;$('won').style.display='none';$('who').textContent='';$('join').style.display='block';$('name').focus();});
+$('join').addEventListener('submit',e=>{e.preventDefault();const n=clean($('name').value);if(!n)return;name=n;try{localStorage.setItem('bingoName',name)}catch(e){}build();});
+if(name){try{localStorage.setItem('bingoName',name)}catch(e){}build()}else $('join').style.display='block';
+}
+</script>
+</body></html>
